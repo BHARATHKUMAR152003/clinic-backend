@@ -1,0 +1,48 @@
+### =======================================
+### AUTHENTICATION
+### =======================================
+
+### 1. Sign Up a New Staff User (Run this only once)
+POST http://localhost:3000/auth/signup
+Content-Type: application/json
+
+{
+  "username": "frontdesk",
+  "password": "password123"
+}
+
+###
+### 2. Sign In to Get an Access Token
+# @name signInRequest
+POST http://localhost:3000/auth/signin
+Content-Type: application/json
+
+{
+  "username": "frontdesk",
+  "password": "password123"
+}
+
+### =======================================
+### DOCTORS (Requires Authentication)
+### =======================================
+
+# Store the access token from the sign-in response
+@accessToken = {{signInRequest.response.body.accessToken}}
+
+### 3. Create a New Doctor (You must be logged in)
+POST http://localhost:3000/doctors
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "name": "Dr. John Doe",
+  "specialization": "Cardiology",
+  "gender": "Male",
+  "location": "Main Hospital",
+  "availability": "Mon-Fri"
+}
+
+###
+### 4. Get All Doctors (You must be logged in)
+GET http://localhost:3000/doctors
+Authorization: Bearer {{accessToken}}
